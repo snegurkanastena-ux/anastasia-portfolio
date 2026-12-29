@@ -1,10 +1,12 @@
 "use client";
 
 import {
+  MAX_CHANNEL_URL,
   TELEGRAM_BOT_URL,
   TELEGRAM_CHANNEL_URL,
   VK_URL,
 } from "@/lib/site";
+import { useLocale } from "@/contexts/LocaleContext";
 import { ContactChoiceTrigger } from "@/components/brand/ContactChoiceModal";
 
 function IconTg({ className }: { className?: string }) {
@@ -56,18 +58,17 @@ const btnMax =
 
 const icon = "h-4 w-4 shrink-0";
 
-const MAX_CHANNEL_URL = "https://max.ru/join/97kInXgz8SvwTIVfosXrcX782wDQnIh_UmPJQfd39CY";
-
 const groupLabel = "text-[0.65rem] font-semibold uppercase tracking-[0.16em] text-muted";
 
 export function FooterChannelStrip() {
+  const { t } = useLocale();
   return (
     <div className="mt-4 flex flex-col gap-3">
       <div className="flex flex-col gap-1.5">
-        <p className={groupLabel}>Контакты</p>
+        <p className={groupLabel}>{t("footer.contacts")}</p>
         <div className="flex flex-wrap items-center gap-2">
           <a href={TELEGRAM_BOT_URL} target="_blank" rel="noopener noreferrer" className={btnPrimary}>
-            <IconTg className={icon} />Telegram
+            <IconTg className={icon} />Telegram · {t("contactsPage.botShort")}
           </a>
           <ContactChoiceTrigger className={btnSecondary}>
             <IconMail className={icon} />Email
@@ -75,7 +76,7 @@ export function FooterChannelStrip() {
         </div>
       </div>
       <div className="flex flex-col gap-1.5">
-        <p className={groupLabel}>Каналы</p>
+        <p className={groupLabel}>{t("contactsPage.channelsLabel")}</p>
         <div className="flex flex-wrap items-center gap-2">
           <a href={VK_URL} target="_blank" rel="noopener noreferrer" className={btnVk}>
             <IconVk className={icon} />VK
@@ -84,7 +85,7 @@ export function FooterChannelStrip() {
             <IconTg className={icon} />Telegram
           </a>
           <a href={MAX_CHANNEL_URL} target="_blank" rel="noopener noreferrer" className={btnMax}>
-            <IconMax className={icon} />Max
+            <IconMax className={icon} />MAX
           </a>
         </div>
       </div>

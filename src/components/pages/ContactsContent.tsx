@@ -12,7 +12,8 @@ import {
   CONTACT_FULL_NAME,
   CONTACT_INN,
   CONTACT_STATUS,
-  EMAIL_CONTACT,
+  MAILTO_CONTACT_URL,
+  MAX_CHANNEL_URL,
   TELEGRAM_BOT_URL,
   TELEGRAM_CHANNEL_URL,
   VK_URL,
@@ -33,6 +34,8 @@ function Row({ label, children }: { label: string; children: ReactNode }) {
     </div>
   );
 }
+
+const linkClass = "break-all text-accent underline-offset-4 transition-opacity hover:underline hover:opacity-90";
 
 export function ContactsContent() {
   const { t, locale } = useLocale();
@@ -92,40 +95,24 @@ export function ContactsContent() {
         <dl>
           <Row label={t("contactsPage.nameLabel")}>{CONTACT_FULL_NAME}</Row>
           <Row label={t("contactsPage.emailLabel")}>
-            <ContactChoiceTrigger className="text-accent underline-offset-4 transition-opacity hover:underline hover:opacity-90">
-              {EMAIL_CONTACT}
-            </ContactChoiceTrigger>
-          </Row>
-          <Row label={t("contactsPage.tgChannelLabel")}>
-            <a
-              className="text-accent underline-offset-4 transition-opacity hover:underline hover:opacity-90"
-              href={TELEGRAM_CHANNEL_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              {TELEGRAM_CHANNEL_URL.replace(/^https?:\/\//, "")}
-            </a>
+            <a href={MAILTO_CONTACT_URL} className={linkClass}>{t("contactsPage.writeEmail")}</a>
           </Row>
           <Row label={t("contactsPage.tgBotLabel")}>
-            <a
-              className="text-accent underline-offset-4 transition-opacity hover:underline hover:opacity-90"
-              href={TELEGRAM_BOT_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              {TELEGRAM_BOT_URL.replace(/^https?:\/\//, "")}
+            <a href={TELEGRAM_BOT_URL} className={linkClass} target="_blank" rel="noopener noreferrer">
+              {t("contactsPage.openBot")}
             </a>
           </Row>
-          <Row label={t("contactsPage.vkLabel")}>
-            <a
-              className="text-accent underline-offset-4 transition-opacity hover:underline hover:opacity-90"
-              href={VK_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              {VK_URL.replace(/^https?:\/\//, "")}
-            </a>
-          </Row>
+          {[
+            { label: t("contactsPage.tgChannelLabel"), href: TELEGRAM_CHANNEL_URL },
+            { label: t("contactsPage.vkLabel"), href: VK_URL },
+            { label: t("contactsPage.maxLabel"), href: MAX_CHANNEL_URL },
+          ].map(({ label, href }) => (
+            <Row key={href} label={label}>
+              <a href={href} className={linkClass} target="_blank" rel="noopener noreferrer">
+                {href.replace(/^https?:\/\//, "")}
+              </a>
+            </Row>
+          ))}
           <Row label={t("contactsPage.statusLabel")}>{CONTACT_STATUS}</Row>
           <Row label={t("contactsPage.innLabel")}>{CONTACT_INN}</Row>
         </dl>

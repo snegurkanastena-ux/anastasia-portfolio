@@ -6,7 +6,7 @@ import { SiteHeader } from "@/components/layout/SiteHeader";
 import {
   BRAND_DISPLAY_NAME_RU,
   EMAIL_CONTACT,
-  TELEGRAM_BOT_URL,
+  MAX_CHANNEL_URL,
   TELEGRAM_CHANNEL_URL,
   VK_URL,
 } from "@/lib/site";
@@ -64,7 +64,7 @@ const structuredData = {
         "AI-инструменты для контента",
         "веб-дизайн",
       ],
-      sameAs: [TELEGRAM_CHANNEL_URL, TELEGRAM_BOT_URL, VK_URL],
+      sameAs: [TELEGRAM_CHANNEL_URL, VK_URL, MAX_CHANNEL_URL],
     },
     {
       "@type": "ProfessionalService",
@@ -82,7 +82,7 @@ const structuredData = {
         name: "Россия",
       },
       priceRange: "от 10 000 ₽",
-      sameAs: [TELEGRAM_CHANNEL_URL, TELEGRAM_BOT_URL, VK_URL],
+      sameAs: [TELEGRAM_CHANNEL_URL, VK_URL, MAX_CHANNEL_URL],
       hasOfferCatalog: {
         "@type": "OfferCatalog",
         name: "Услуги по созданию сайтов",

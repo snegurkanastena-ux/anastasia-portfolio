@@ -49,13 +49,13 @@ export function PortfolioContent() {
           result: t("portfolioPage.melanomusicResult"),
           trust: t("portfolioPage.melanomusicTrust"),
         },
-        neiroera: {
-          title: t("portfolioPage.neiroTitle"),
-          intro: t("portfolioPage.neiroIntro"),
-          task: t("portfolioPage.neiroTask"),
-          done: t("portfolioPage.neiroDone"),
-          result: t("portfolioPage.neiroResult"),
-          trust: t("portfolioPage.neiroTrust"),
+        "personal-site": {
+          title: t("portfolioPage.personalSiteTitle"),
+          intro: t("portfolioPage.personalSiteIntro"),
+          task: t("portfolioPage.personalSiteTask"),
+          done: t("portfolioPage.personalSiteDone"),
+          result: t("portfolioPage.personalSiteResult"),
+          trust: t("portfolioPage.personalSiteTrust"),
         },
         songmuse: {
           title: t("portfolioPage.songmuseTitle"),
