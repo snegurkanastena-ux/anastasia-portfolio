@@ -8,7 +8,7 @@ export const BRAND_DISPLAY_NAME_EN = "Anastasia Melnikova";
 /** Реальные внешние URL — не дублировать «плейсхолдерами» в UI. */
 export const PAYMENT_URL = "https://neuroera.payform.ru";
 
-export const TELEGRAM_BOT_URL = "https://t.me/Neuroeracall_bot";
+export const TELEGRAM_BOT_URL = "https://t.me/melnikova_sites_bot";
 export const TELEGRAM_CHANNEL_URL = "https://t.me/melnikova_sites";
 export const MAX_CHANNEL_URL = "https://max.ru/channel_melnikova_sites";
 export const VK_URL = "https://vk.ru/melnikova_sites";

@@ -200,7 +200,7 @@ Show only these exact fields:
 - Name: Мельникова Анастасия Викторовна
 - Email: neuroera@yandex.com
 - Telegram channel: https://t.me/neiroeraMelnikova
-- Contact bot: https://t.me/Neuroeracall_bot
+- Contact bot: https://t.me/melnikova_sites_bot
 - VK: https://vk.com/neuroera_melnikova
 
 Legal info:
@@ -252,7 +252,7 @@ Use:
 - Telegram bot as the main quick-contact CTA for form actions
 
 Bot link:
-https://t.me/Neuroeracall_bot
+https://t.me/melnikova_sites_bot
 
 ## CTA Logic
 
