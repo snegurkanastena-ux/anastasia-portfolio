@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import nodemailer from "nodemailer";
+import { notifyTelegram } from "@/lib/notifyTelegram";
 import { EMAIL_CONTACT } from "@/lib/site";
 
 const LIMITS = { name: 120, email: 254, message: 8000 } as const;
@@ -93,6 +94,10 @@ export async function POST(req: Request) {
       text: `From: ${name} <${email}>\n\n${message}`,
       html: `<p><b>From:</b> ${escapeHtml(name)} &lt;${escapeHtml(email)}&gt;</p><p style="white-space:pre-wrap">${escapeHtml(message)}</p>`,
     });
+
+    await notifyTelegram(
+      `Новая заявка с сайта про-сайты.рф\n\nИмя: ${name}\nEmail: ${email}\n\n${message}`
+    );
 
     return NextResponse.json({ ok: true });
   } catch (e) {

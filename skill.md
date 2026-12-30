@@ -169,7 +169,7 @@ Requirements:
 
 Projects:
 1. https://melanomusic.ru/
-2. https://neiroera.com/
+2. https://melnikova-digital.vercel.app/
 3. https://snegurkanastena-ux.github.io/ekaterina-salieva-site/
 
 ### 3. Services

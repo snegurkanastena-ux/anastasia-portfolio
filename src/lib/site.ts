@@ -22,6 +22,8 @@ export const CONTACT_FULL_NAME = "Мельникова Анастасия Вик
 export const CONTACT_STATUS = "самозанятая";
 export const CONTACT_INN = "591111416790";
 
+const personalSiteUrl = "https://melnikova-digital.vercel.app/";
+
 export const PROJECT_CASES = [
   {
     id: "melanomusic",
@@ -31,8 +33,8 @@ export const PROJECT_CASES = [
   },
   {
     id: "personal-site",
-    href: "https://neiroera.com/",
-    coverSrc: "/images/projects/anastasia-home.jpg",
+    href: personalSiteUrl,
+    coverSrc: personalSiteUrl + "images/projects/anastasia-home.jpg",
   },
   {
     id: "songmuse",
